@@ -49,7 +49,9 @@
 
 8. `g++ xxx.cpp -o xxx` 指定编译后输出文件名为`xxx`
 
-9. `-D` 定义宏，demo：
+9. `g++ -c` 只编译不链接生成`xxx.o`文件
+
+10. `-D` 定义宏，demo：
 
     ```cpp
     #include <iostream>
@@ -123,6 +125,53 @@ before change, a is 0, b is 1...
 after change, a is 1, b is 0...
 ```
     
+## 生成库文件并编译
+
+目录结构 `tree .`:
+
+```shell
+.
+├── include
+│   └── swap.h
+├── main.cpp
+└── src
+    └── swap.cpp
+```
+
+### 静态库
+
+静态库的本质是汇编文件`xxx.o`的归档得到的`xxx.a`文件
+
+1. 生成`./src/swap.cpp`的汇编文件`swap.o`
+    * `g++ swap.cpp -c -I../include`
+
+2. 归档生成静态库文件`libswap.a`文件，此时库名为`swap`，即为库文件名去掉前缀`lib`和后缀`.a`的结果
+    * `ar rs libswap.a swap.o`
+
+3. 编译`main.cpp`并链接`swap`库
+    * `g++ main.cpp -lswap -Lsrc -Iinclude -o main`
+
+### 动态库
+
+1. 生成`./src/swap.cpp`的汇编文件`swap.so`
+    * `g++ swap.cpp --shared -I../include -fPIC -o libswap.so`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
