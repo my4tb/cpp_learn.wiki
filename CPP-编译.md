@@ -155,7 +155,25 @@ after change, a is 1, b is 0...
 
 1. 生成`./src/swap.cpp`的汇编文件`swap.so`
     * `g++ swap.cpp --shared -I../include -fPIC -o libswap.so`
+    * 上面命令也可以拆分：
+        * 编译， `g++ swap.cpp -c -fPIC -I../include`
+        * 转动态库，`g++ --shared -o libswap.so swap.o`
 
+2. 编译`main.cpp`并链接`swap`库
+    * `g++ main.cpp -lswap -Lsrc -Iinclude -o main`
+
+3. 执行`./main`，会报错：
+
+```shell
+dyld[64503]: Library not loaded: libswap.so
+  Referenced from: /Users/mengyili/cppPrjs/test/main
+  Reason: tried: 'libswap.so' (no such file), '/usr/local/lib/libswap.so' (no such file), '/usr/lib/libswap.so' (no such file), '/Users/mengyili/cppPrjs/test/libswap.so' (no such file), '/usr/local/lib/libswap.so' (no such file), '/usr/lib/libswap.so' (no such file)
+[1]    64503 abort      ./main
+```
+
+原因是，动态链接并不像静态链接一样把库打包到一起
+
+在执行链接动态库的可执行文件时，需要指定库：`DYLD_LIBRARY_PATH=src ./main`即可
 
 
 
