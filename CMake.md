@@ -29,6 +29,28 @@
 
 5. link_directories - 向工程添加多个特定库文件搜索路径，相当于`g++ -L`，用法同`include_directories`
 
+6. add_library(libname [SHARED|STATIC|MODULE] src1 src2 ...) - 生成库文件
+    * add_library(hello SHARED ${SRC}) - 生成动态库`libhello.so`，动态库名为hello，源文件为步骤3中定义的变量SRC
+
+7. add_compile_options - 添加编译参数
+    * add_compile_options(-Wall -std=c++11 -o2) 
+
+8. add_executable - 生成可执行文件
+    * add_executable(main main.cpp) - 编译`main.cpp`文件生成可执行文件`main`
+
+9. target_link_libraries - 为编译后的可执行文件链接共享库
+    * target_link_libraries(main hello) - 将`hello`动态库文件链接到可执行文件`main`
+
+10. add_subdirectory - 向工程添加存放源文件的子目录，并可以指定中间二进制、目标二进制文件存放的位置
+    * add_subdirectory(src) - 添加`src`目录，要确保`src`目录下有`CMakeLists.txt`文件
+
+11. aux_source_directory - 发现一个目录下所有源文件并存储到一个变量中
+    * aux_source_directory(. SRC) - 将当前目录下的所有文件存储到变量`SRC`中
+    * add_executable(main ${SRC}) - 将`SRC`代表的源代码，生成可执行文件`main`
+
+
+
+
 
 
 
