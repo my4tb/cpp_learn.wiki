@@ -49,9 +49,20 @@
     * add_executable(main ${SRC}) - 将`SRC`代表的源代码，生成可执行文件`main`
 
 
+## CMake编译工程
 
+项目主目录要存在一个`CMakeLists.txt`文件
 
+两种方式设置编译规则：
 
+1. 包含源文件的子文件夹中包含`CMakeLists.txt`文件，在主文件夹中`add_subdirectory`即可
+2. 包含源文件的子文件夹中不包含`CMakeLists.txt`文件，子目录编译规则体现在主文件夹中的`CMakeLists.txt`文件
+
+编译流程：
+
+1. 编写`CMakeLists.txt`文件
+2. 执行命令`cmake PATH`生成`Makefile`文件；`PATH`指顶层`CMakeLists.txt`所在目录
+3. 执行命令`make`开始编译
 
 
 
