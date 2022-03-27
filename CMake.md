@@ -16,7 +16,7 @@
 ## 重要指令
 
 1. cmake_minimum_required - 指定CMake的最小版本要求
-    * cmake_minimum_required（VERSION, 2.8.3）
+    * cmake_minimum_required（VERSION 2.8.3）
 
 2. project - 定义工程名称，并可以指定工程支持的语言
     * project(helloworld) - 指定工程名称为"helloworld"
